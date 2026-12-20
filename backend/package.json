@@ -7,6 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+    "postinstall": "node prisma/prepare-schema.js && prisma generate --schema=prisma/schema.prisma",
     "db:generate": "node prisma/prepare-schema.js && prisma generate",
     "db:push": "node prisma/prepare-schema.js && prisma db push",
     "db:seed": "tsx prisma/seed.ts",
