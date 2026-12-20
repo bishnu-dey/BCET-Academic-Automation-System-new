@@ -4,8 +4,7 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.ts",
-      "buildCommand": "node prisma/prepare-schema.js && npx prisma generate --schema=prisma/schema.prisma && npm run build"
+      "entrypoint": "src/app.ts"
     },
     "frontend": {
       "root": "frontend",
@@ -20,8 +19,12 @@
       "destination": { "service": "backend" }
     },
     {
-      "source": "/(.*)",
+      "source": "/(assets/.*|images/.*|bcet-crest\\.svg)",
       "destination": { "service": "frontend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend", "path": "/index.html" }
     }
   ]
 }
